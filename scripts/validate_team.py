@@ -52,7 +52,7 @@ for d in sorted(os.listdir(SKILLS)):
     if text.count("\n") > 500: warnings.append(f"skill {d}: over 500 lines")
     skill_names.add(d)
 
-agent_names, used = {}, set()
+agent_names, used, personas = {}, set(), {}
 for f in sorted(os.listdir(AGENTS)):
     if not f.endswith(".md"): continue
     try: fm, _ = frontmatter(os.path.join(AGENTS, f))
@@ -67,6 +67,18 @@ for f in sorted(os.listdir(AGENTS)):
     for s in sk:
         if s not in skill_names: errors.append(f"agent {n}: unknown skill '{s}'")
         used.add(s)
+    if fm.get("model") not in {"opus", "sonnet", "haiku", "inherit"} and not str(fm.get("model", "")).startswith("claude-"):
+        errors.append(f"agent {n}: missing or unknown model {fm.get('model')!r}")
+    body = open(os.path.join(AGENTS, f), encoding="utf-8").read()
+    if "## Your persona" not in body: errors.append(f"agent {n}: missing persona section")
+    if f"knowledge/{n}/" not in body: errors.append(f"agent {n}: prompt does not read knowledge/{n}/")
+    if not os.path.isfile(os.path.join(ROOT, "knowledge", n, "README.md")):
+        errors.append(f"agent {n}: missing knowledge/{n}/README.md")
+    pm = re.search(r"\*\*Name:\*\* ([^.]+)\.", body)
+    if pm:
+        persona = pm.group(1).strip()
+        if persona in personas: errors.append(f"agent {n}: persona name {persona} also used by {personas[persona]}")
+        personas[persona] = n
     agent_names[n] = fm
 
 for s in skill_names - used:

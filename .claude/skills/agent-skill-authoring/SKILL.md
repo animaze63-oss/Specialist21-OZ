@@ -37,6 +37,9 @@ Optional: `when_to_use`, `user-invocable: false` (background knowledge), `disabl
 - Load background from `docs/`. Hard rules (no fabrication, draft-only, approval gates, not legal advice) apply to every agent.
 - Expert agents get `tools: Read, Glob, Grep, Write, Edit, WebSearch, WebFetch` unless the role needs less. Only the orchestrator gets `Agent(...)`.
 - A skill is shared. Before creating a new one, check whether an existing skill can be extended.
+- **Brain**: every agent sets `model:`. Use `opus` for deep strategy, legal, finance and orchestration judgment, `sonnet` for most specialist work, and `haiku` for fast, simple lookups. Record the reason in `docs/agent-brains.md`.
+- **Persona**: every agent has a `## Your persona` section (a first name unique on the team, a voice, a working style) placed right after its opening paragraph. A persona never overrides hard rules or a client's voice.
+- **Knowledge**: every agent has `knowledge/<agent-name>/README.md` (what belongs there, what does not, conventions) and a `## Before every answer: read your knowledge folder` section in its prompt.
 
 ## Procedure
 1. Check for overlap: `ls .claude/agents .claude/skills` and grep the descriptions.

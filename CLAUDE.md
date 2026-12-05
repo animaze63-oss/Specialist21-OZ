@@ -11,7 +11,9 @@ definitions only. There is no application code.
 | `docs/` | Research brief (topics 01–10) and `expert-roster.md`, the source design for the team. Agents read these for background |
 | `.claude/agents/` | 35 project subagents: 33 experts + `orchestrator` + `team-builder` |
 | `.claude/skills/<name>/SKILL.md` | 38 shared skills. Each is preloaded into the agents that use it via the `skills:` frontmatter |
-| `scripts/validate_team.py` | Checks agent/skill frontmatter, skill wiring and the orchestrator roster |
+| `knowledge/<agent-name>/` | Each agent's private reference library. The agent reads it before every answer. Its `README.md` says what belongs there |
+| `docs/agent-brains.md` | Each agent's model (opus / sonnet / haiku) and the reason, plus its persona (name, voice, working style) |
+| `scripts/validate_team.py` | Checks agent/skill frontmatter, models, personas, knowledge folders, skill wiring and the orchestrator roster |
 
 ## How to use the team
 - **Any broad or cross-functional question** → use the `orchestrator` agent. It picks the experts, runs them (in parallel where possible), and returns one combined answer.
@@ -76,7 +78,8 @@ O = operations & people, F = finance, L = legal, compliance & ethics. Full roste
 catalog and skill-to-agent matrix: `docs/expert-roster.md`.
 
 ## Maintaining the team
-- Agent format: frontmatter on line 1 with `name`, `description`, `tools`, `skills`, `color`. Only `orchestrator` has the `Agent(...)` tool, which lists every expert it may spawn.
+- Agent format: frontmatter on line 1 with `name`, `description`, `tools`, `model`, `skills`, `color`, then a `## Your persona` section and a `## Before every answer: read your knowledge folder` section. Only `orchestrator` has the `Agent(...)` tool, which lists every expert it may spawn.
 - Skill format: `.claude/skills/<name>/SKILL.md` with `name` (equal to the folder name) and `description`. Keep under 500 lines.
-- When adding or renaming an expert, update in the same change: the orchestrator's `Agent(...)` list and roster table, this routing table, and `docs/expert-roster.md`.
+- When adding or renaming an expert, update in the same change: the orchestrator's `Agent(...)` list and roster table, this routing table, `docs/expert-roster.md`, `docs/agent-brains.md` and `knowledge/<agent-name>/README.md`.
+- To teach an agent something lasting (house style, past decisions, reference material), add a file to its knowledge folder. No prompt change needed.
 - Validate before committing: `python3 scripts/validate_team.py` (and optionally `claude plugin validate .claude/agents` / `.claude/skills`).
