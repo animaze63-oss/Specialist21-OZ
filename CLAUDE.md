@@ -22,6 +22,7 @@ definitions only. There is no application code.
 - **A skill on its own** → every skill can also be invoked directly, e.g. `/positioning-tests`, `/prepublish-compliance-checklist`.
 
 Subagents start with a fresh context: include the relevant facts, files and client details in the request.
+Example prompts: `docs/how-to-talk-to-your-experts.md`.
 
 ## Team-wide rules (apply to every agent and to the main conversation)
 1. **Never fabricate** stories, quotes, numbers, clients, credentials or sources.

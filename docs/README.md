@@ -25,6 +25,7 @@ Compiled: December 2026.
 | 09 | [Measuring results](09-measuring-results.md) | KPI tree, metrics per stage, attribution, reporting cadence |
 | 10 | [Biggest risks](10-risks.md) | Legal/compliance, reputational, operational and AI-specific risks with mitigations |
 | — | [Expert roster & skills](expert-roster.md) | 33 advisory agent roles, a shared skills matrix, and how they map to `.claude/agents` and `.claude/skills` |
+| — | [How to talk to your experts](how-to-talk-to-your-experts.md) | Example prompts: one agent, several experts through the orchestrator, or the whole team |
 
 ## The model in one paragraph
 
