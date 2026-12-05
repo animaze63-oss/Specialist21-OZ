@@ -24,6 +24,7 @@ Compiled: December 2026.
 | 08 | [Tools & technology](08-tools-and-technology.md) | Tool stack by function, AI usage, data flow, build-vs-buy |
 | 09 | [Measuring results](09-measuring-results.md) | KPI tree, metrics per stage, attribution, reporting cadence |
 | 10 | [Biggest risks](10-risks.md) | Legal/compliance, reputational, operational and AI-specific risks with mitigations |
+| — | [Expert roster & skills](expert-roster.md) | 33 advisory agent roles with one-line job descriptions and a shared skills matrix |
 
 ## The model in one paragraph
 
