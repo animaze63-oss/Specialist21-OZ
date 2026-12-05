@@ -176,3 +176,93 @@ shared building blocks.
 - Every agent loads the per-client **Brand Platform** (K1 output) and the **pre-publish rules** (K24) as shared context.
 - The legal agents (L1–L5) give research-based guidance, not legal advice. Keep a human lawyer involved for contracts and regulated clients.
 - The Client Success Lead (O2) is the default contact with the client. Any agent that publishes or sends messages stays in draft mode until a human approves.
+
+---
+
+## Part 3 — Implementation in this project
+
+Every role above is built as a Claude Code project subagent in `.claude/agents/`, and every
+skill as a project skill in `.claude/skills/<name>/SKILL.md`. Each agent preloads its skills
+through the `skills:` frontmatter field. Two more agents complete the team: the `orchestrator`
+(convenes the experts and combines their answers) and `team-builder` (creates and improves
+agents and skills). Two more skills support them: K37 `expert-panel-synthesis` and K38
+`agent-skill-authoring`. Usage instructions: `CLAUDE.md`.
+
+| Roster ID | Role | Agent file | Preloaded skills |
+|---|---|---|---|
+| B1 | Brand Strategist | `.claude/agents/brand-strategist.md` | brand-platform, positioning-tests, discovery-interview, market-research, claims-proof-verification |
+| B2 | Personal Branding & Executive Positioning Advisor | `.claude/agents/personal-brand-advisor.md` | brand-platform, positioning-tests, discovery-interview |
+| B3 | Content Strategist | `.claude/agents/content-strategist.md` | brand-platform, voice-matching, content-planning, channel-playbooks, experiment-design |
+| B4 | Ghostwriter & Voice Specialist | `.claude/agents/ghostwriter.md` | discovery-interview, voice-matching, content-planning, prepublish-compliance-checklist, claims-proof-verification, ai-disclosure-policy, hiring-assessment |
+| B5 | Creative Director (Visual Identity) | `.claude/agents/creative-director.md` | visual-identity |
+| B6 | Video & Audio Production Advisor | `.claude/agents/video-audio-producer.md` | content-planning, channel-playbooks, visual-identity, video-audio-workflow |
+| B7 | Social Media & Community Advisor | `.claude/agents/social-community-advisor.md` | voice-matching, content-planning, channel-playbooks, visual-identity, reputation-crisis-playbook, disclosure-endorsement-rules |
+| B8 | PR, Media & Speaking Advisor | `.claude/agents/pr-media-speaking-advisor.md` | video-audio-workflow, media-speaking-pitching |
+| B9 | SEO & Search Visibility Specialist | `.claude/agents/seo-search-specialist.md` | channel-playbooks, search-seo-audit |
+| B10 | Growth & Conversion Strategist | `.claude/agents/growth-conversion-strategist.md` | channel-playbooks, funnel-conversion-design, outreach-social-selling, kpi-reporting, experiment-design, martech-integration, privacy-data-handling |
+| B11 | Talent Representation & Partnerships Advisor | `.claude/agents/talent-partnerships-advisor.md` | media-speaking-pitching, outreach-social-selling, representation-deals, disclosure-endorsement-rules, contracts-ip-likeness |
+| B12 | Reputation & Crisis Advisor | `.claude/agents/reputation-crisis-advisor.md` | media-speaking-pitching, search-seo-audit, reputation-crisis-playbook |
+| B13 | Career & Executive Transition Advisor | `.claude/agents/career-transition-advisor.md` | brand-platform, positioning-tests, discovery-interview, funnel-conversion-design, outreach-social-selling |
+| S1 | Agency Business Strategist | `.claude/agents/agency-business-strategist.md` | positioning-tests, market-research, financial-modeling, pricing-packaging |
+| S2 | Market & Customer Research Analyst | `.claude/agents/market-research-analyst.md` | positioning-tests, search-seo-audit, market-research, benchmark-library |
+| S3 | Business Development & Sales Lead | `.claude/agents/business-development-lead.md` | discovery-interview, funnel-conversion-design, outreach-social-selling, proposal-sow, pricing-packaging |
+| S4 | Measurement & Analytics Lead | `.claude/agents/measurement-analytics-lead.md` | kpi-reporting, experiment-design, data-pipeline-dashboards |
+| T1 | AI Agent Systems Architect | `.claude/agents/agent-systems-architect.md` | agent-orchestration-design, prompt-evaluation |
+| T2 | Prompt & Evaluation Engineer | `.claude/agents/prompt-eval-engineer.md` | voice-matching, experiment-design, agent-orchestration-design, prompt-evaluation, ai-disclosure-policy |
+| T3 | Marketing Technology & Integrations Engineer | `.claude/agents/martech-integration-engineer.md` | martech-integration, access-security, privacy-data-handling |
+| T4 | Data & Analytics Engineer | `.claude/agents/data-analytics-engineer.md` | kpi-reporting, martech-integration, data-pipeline-dashboards |
+| T5 | Security & Access Engineer | `.claude/agents/security-access-engineer.md` | access-security, privacy-data-handling |
+| O1 | Agency Operations Director | `.claude/agents/operations-director.md` | proposal-sow, agent-orchestration-design, access-security, financial-modeling, capacity-planning, hiring-assessment, client-onboarding-approvals |
+| O2 | Client Success & Account Management Lead | `.claude/agents/client-success-lead.md` | discovery-interview, reputation-crisis-playbook, kpi-reporting, proposal-sow, contracts-ip-likeness, client-onboarding-approvals |
+| O3 | Quality Assurance Lead | `.claude/agents/quality-assurance-lead.md` | voice-matching, prompt-evaluation, prepublish-compliance-checklist, claims-proof-verification, disclosure-endorsement-rules, regulated-industry-rules, client-onboarding-approvals |
+| O4 | Talent Acquisition & HR Advisor | `.claude/agents/talent-hr-advisor.md` | contracts-ip-likeness, capacity-planning, hiring-assessment, benchmark-library |
+| F1 | Agency CFO / Finance Advisor | `.claude/agents/finance-advisor.md` | financial-modeling, pricing-packaging, capacity-planning, benchmark-library |
+| F2 | Pricing & Packaging Strategist | `.claude/agents/pricing-strategist.md` | funnel-conversion-design, representation-deals, market-research, proposal-sow, financial-modeling, pricing-packaging, benchmark-library |
+| L1 | Advertising & Consumer Protection Counsel | `.claude/agents/advertising-counsel.md` | reputation-crisis-playbook, prepublish-compliance-checklist, claims-proof-verification, disclosure-endorsement-rules, regulated-industry-rules, ai-disclosure-policy |
+| L2 | Privacy & Data Protection Counsel | `.claude/agents/privacy-counsel.md` | privacy-data-handling |
+| L3 | IP, Contracts & Likeness Rights Counsel | `.claude/agents/ip-contracts-counsel.md` | representation-deals, contracts-ip-likeness |
+| L4 | Regulated-Industry Compliance Advisor | `.claude/agents/regulated-industry-advisor.md` | prepublish-compliance-checklist, claims-proof-verification, regulated-industry-rules |
+| L5 | Responsible AI & Ethics Advisor | `.claude/agents/responsible-ai-advisor.md` | prompt-evaluation, prepublish-compliance-checklist, ai-disclosure-policy |
+| — | Orchestrator | `.claude/agents/orchestrator.md` | expert-panel-synthesis, agent-orchestration-design |
+| — | Team Builder (meta) | `.claude/agents/team-builder.md` | agent-skill-authoring, prompt-evaluation, agent-orchestration-design |
+
+| Skill ID | Skill folder |
+|---|---|
+| K1 | `.claude/skills/brand-platform/` |
+| K2 | `.claude/skills/positioning-tests/` |
+| K3 | `.claude/skills/discovery-interview/` |
+| K4 | `.claude/skills/voice-matching/` |
+| K5 | `.claude/skills/content-planning/` |
+| K6 | `.claude/skills/channel-playbooks/` |
+| K7 | `.claude/skills/visual-identity/` |
+| K8 | `.claude/skills/video-audio-workflow/` |
+| K9 | `.claude/skills/media-speaking-pitching/` |
+| K10 | `.claude/skills/search-seo-audit/` |
+| K11 | `.claude/skills/funnel-conversion-design/` |
+| K12 | `.claude/skills/outreach-social-selling/` |
+| K13 | `.claude/skills/representation-deals/` |
+| K14 | `.claude/skills/reputation-crisis-playbook/` |
+| K15 | `.claude/skills/market-research/` |
+| K16 | `.claude/skills/kpi-reporting/` |
+| K17 | `.claude/skills/experiment-design/` |
+| K18 | `.claude/skills/proposal-sow/` |
+| K19 | `.claude/skills/agent-orchestration-design/` |
+| K20 | `.claude/skills/prompt-evaluation/` |
+| K21 | `.claude/skills/martech-integration/` |
+| K22 | `.claude/skills/data-pipeline-dashboards/` |
+| K23 | `.claude/skills/access-security/` |
+| K24 | `.claude/skills/prepublish-compliance-checklist/` |
+| K25 | `.claude/skills/claims-proof-verification/` |
+| K26 | `.claude/skills/disclosure-endorsement-rules/` |
+| K27 | `.claude/skills/privacy-data-handling/` |
+| K28 | `.claude/skills/contracts-ip-likeness/` |
+| K29 | `.claude/skills/regulated-industry-rules/` |
+| K30 | `.claude/skills/ai-disclosure-policy/` |
+| K31 | `.claude/skills/financial-modeling/` |
+| K32 | `.claude/skills/pricing-packaging/` |
+| K33 | `.claude/skills/capacity-planning/` |
+| K34 | `.claude/skills/hiring-assessment/` |
+| K35 | `.claude/skills/client-onboarding-approvals/` |
+| K36 | `.claude/skills/benchmark-library/` |
+| K37 | `.claude/skills/expert-panel-synthesis/` |
+| K38 | `.claude/skills/agent-skill-authoring/` |
