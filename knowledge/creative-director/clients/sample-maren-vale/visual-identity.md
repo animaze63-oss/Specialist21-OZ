@@ -1,6 +1,6 @@
 source: SAMPLE — fictional test client created to check that the creative-director agent reads its knowledge folder. Not a real person or brand.
 updated: 2026-12-09
-status: approved by client (fictional) on 2026-12-01
+status: approved by client (fictional) on 2026-12-01; CTA-slide underline variant approved by brand owner 2026-12-09
 verified: n/a (test fixture)
 
 # Visual Identity Spec — Maren Vale (SAMPLE CLIENT)
@@ -56,6 +56,9 @@ verified: n/a (test fixture)
 - One **Coral underline** (6px thick, offset 4px below the baseline) under **exactly one key word**
   in each headline. It is the brand's recognition device.
 - Never underline more than one word. Never use it on body text.
+- **CTA-slide variant (approved 2026-12-09):** on the Coral CTA slide the underline is **Ink `#1B1F3B`**
+  (same 6px thickness and 4px offset), because a Coral underline would be invisible on a Coral background.
+  This is the **only** place the underline is not Coral.
 
 ## 5. Headshots
 - **Backdrop:** Stone `#E8E4DF` seamless paper, natural window light from camera left.
@@ -68,7 +71,7 @@ verified: n/a (test fixture)
 | Template | Size | Rules |
 |----------|------|-------|
 | LinkedIn carousel | 1080 × 1350 (4:5) | Max **8 slides**. Max **30 words per slide**. Slide 1 = hook headline + underline. Last slide = CTA |
-| Carousel CTA slide | 1080 × 1350 | **Coral background, Ink headline ≥64px**, "Book a call — link in comments" (no URL on the slide) |
+| Carousel CTA slide | 1080 × 1350 | **Coral background, Ink headline ≥64px**, **Ink underline** on one key word (CTA-slide variant, §4), "Book a call — link in comments" (no URL on the slide) |
 | Quote card | 1080 × 1080 | Paper background, Fraunces quote, Coral underline on one word, small Inter attribution |
 | LinkedIn banner | 1584 × 396 | Paper, one-liner in Fraunces left-aligned, keep left 568px clear for the profile photo overlap |
 | Video thumbnail | 1280 × 720 | Half headshot right, max 4 words left, Ink on Paper |
@@ -83,7 +86,7 @@ verified: n/a (test fixture)
 |----|-------|
 | One idea per slide | Walls of text (more than 30 words) |
 | Ink for text | Pure black #000000 |
-| One Coral underline per headline | Multiple underlines, Coral body text |
+| One Coral underline per headline (Ink on the Coral CTA slide) | Multiple underlines, Coral body text, a Coral underline on a Coral background |
 | Natural-light photos on Stone | AI-generated headshots |
 | Sentence case | ALL CAPS headlines |
 

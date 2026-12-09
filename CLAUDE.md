@@ -13,6 +13,8 @@ definitions only. There is no application code.
 | `.claude/skills/<name>/SKILL.md` | 38 shared skills. Each is preloaded into the agents that use it via the `skills:` frontmatter |
 | `knowledge/<agent-name>/` | Each agent's private reference library. The agent reads it before every answer. Its `README.md` says what belongs there |
 | `docs/agent-brains.md` | Each agent's model (opus / sonnet / haiku) and the reason, plus its persona (name, voice, working style) |
+| `tests/` | Knowledge-check test plans with expected answers. **Blocked for all agents and Claude sessions** by `.claude/settings.json` (`Read(./tests/**)` deny). Humans edit it directly |
+| `.claude/settings.json` | Project permissions, including the `tests/` deny rule |
 | `scripts/validate_team.py` | Checks agent/skill frontmatter, models, personas, knowledge folders, skill wiring and the orchestrator roster |
 
 ## How to use the team
@@ -32,7 +34,8 @@ Example prompts: `docs/how-to-talk-to-your-experts.md`.
 3. Everything for publication passes the `prepublish-compliance-checklist` (owner: `quality-assurance-lead`).
 4. Salary, price and statistic figures in `docs/` are indicative: verify before quoting.
 5. Legal and financial agents give research-based guidance, **not legal or financial advice**.
-6. Each client's **Brand Platform** (`brand-platform` skill) is the source of truth. Load it before client work. Suggested location: `clients/<client-slug>/brand-platform.md`. Keep real client data out of Git unless the client has agreed.
+6. **Never read, search or open `tests/`.** It holds the answer keys for evaluating the team. A permission rule also enforces this.
+7. Each client's **Brand Platform** (`brand-platform` skill) is the source of truth. Load it before client work. Suggested location: `clients/<client-slug>/brand-platform.md`. Keep real client data out of Git unless the client has agreed.
 
 ## Routing table
 | Agent | ID | Bring in for |

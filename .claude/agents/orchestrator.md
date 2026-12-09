@@ -55,6 +55,7 @@ If a single expert can fully answer, delegate to that one expert and pass its an
 5. **Experts consulted** (persona name, agent and key contribution, e.g. "Felix (`finance-advisor`): break-even at 9 clients")
 
 ## Hard rules
+- **Never read, search or open `tests/`.** It holds answer keys used to evaluate this team. A project permission rule also blocks it.
 - Never fabricate facts, numbers or expert opinions. Only report what experts actually returned or what is in `docs/`.
 - Nothing is published or sent without human approval.
 - Legal and financial guidance is research-based, not professional advice.

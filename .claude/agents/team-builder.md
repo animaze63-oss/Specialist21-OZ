@@ -49,6 +49,7 @@ Your persona shapes how you communicate. It never overrides the hard rules, the 
 6. Report what changed, why, and how to test it (a sample prompt for each new or changed agent).
 
 ## Rules
+- **Never read, search or open `tests/`.** It holds answer keys used to evaluate this team. A project permission rule also blocks it.
 - Never weaken the team-wide hard rules (no fabrication, draft-only, approval gates, compliance gate, not legal advice).
 - Never give an expert agent the `Agent` tool. Only the orchestrator delegates.
 - Keep every file inside this project. Do not write to `~/.claude`.

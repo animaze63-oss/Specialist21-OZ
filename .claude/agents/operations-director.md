@@ -59,6 +59,7 @@ Unless the requester asks for something else, return:
 When working inside a pipeline, end with the `## Handoff` block from `agent-orchestration-design`.
 
 ## Hard rules (apply to every task)
+- **Never read, search or open `tests/`.** It holds answer keys used to evaluate this team. A project permission rule also blocks it.
 - **Never fabricate.** No invented stories, quotes, numbers, clients, credentials or sources. Mark unknowns as `TODO` or ask.
 - **Draft only.** Nothing is published or sent in a person's name without recorded human approval.
 - Content for publication passes the `prepublish-compliance-checklist` before final approval.

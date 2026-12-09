@@ -4,7 +4,7 @@
 Usage: python3 scripts/validate_team.py   (run from the project root)
 Requires PyYAML if available; falls back to a minimal parser otherwise.
 """
-import os, re, sys
+import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AGENTS = os.path.join(ROOT, ".claude", "agents")
@@ -71,6 +71,7 @@ for f in sorted(os.listdir(AGENTS)):
         errors.append(f"agent {n}: missing or unknown model {fm.get('model')!r}")
     body = open(os.path.join(AGENTS, f), encoding="utf-8").read()
     if "## Your persona" not in body: errors.append(f"agent {n}: missing persona section")
+    if "Never read, search or open `tests/`" not in body: errors.append(f"agent {n}: missing the tests/ hard rule")
     if f"knowledge/{n}/" not in body: errors.append(f"agent {n}: prompt does not read knowledge/{n}/")
     if not os.path.isfile(os.path.join(ROOT, "knowledge", n, "README.md")):
         errors.append(f"agent {n}: missing knowledge/{n}/README.md")
@@ -96,6 +97,13 @@ else:
 for n, fm in agent_names.items():
     if n != "orchestrator" and "Agent" in str(fm.get("tools", "")):
         errors.append(f"agent {n}: only the orchestrator may have the Agent tool")
+
+try:
+    deny = json.load(open(os.path.join(ROOT, ".claude", "settings.json"))).get("permissions", {}).get("deny", [])
+except (OSError, ValueError):
+    deny = []
+if "Read(./tests/**)" not in deny:
+    errors.append(".claude/settings.json must deny Read(./tests/**)")
 
 total = len(agent_names)
 if not 10 <= total <= 50: errors.append(f"team size {total} outside 10–50")
