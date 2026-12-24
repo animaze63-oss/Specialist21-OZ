@@ -27,6 +27,7 @@ Compiled: December 2026.
 | — | [Expert roster & skills](expert-roster.md) | 33 advisory agent roles, a shared skills matrix, and how they map to `.claude/agents` and `.claude/skills` |
 | — | [Agent brains & personalities](agent-brains.md) | Model per agent and why, plus each agent's name, voice and working style |
 | — | [How to talk to your experts](how-to-talk-to-your-experts.md) | Example prompts: one agent, several experts through the orchestrator, or the whole team |
+| — | [Exports](../exports/README.md) | Standalone packages, e.g. Dante as an uploadable Claude skill |
 
 ## The model in one paragraph
 
