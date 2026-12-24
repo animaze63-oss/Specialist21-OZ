@@ -16,6 +16,7 @@ definitions only. There is no application code.
 | `tests/` | Knowledge-check test plans with expected answers. **Blocked for all agents and Claude sessions** by `.claude/settings.json` (`Read(./tests/**)` deny). Humans edit it directly |
 | `.claude/settings.json` | Project permissions, including the `tests/` deny rule |
 | `scripts/validate_team.py` | Checks agent/skill frontmatter, models, personas, knowledge folders, skill wiring and the orchestrator roster |
+| `web/` + `netlify.toml` | React chat app for talking to the agents, deployed on Netlify. Reads agents, skills, knowledge and cited docs at build time; never `tests/`. See `web/README.md` |
 
 ## How to use the team
 - **Any broad or cross-functional question** → use the `orchestrator` agent. It picks the experts, runs them (in parallel where possible), and returns one combined answer.

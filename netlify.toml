@@ -1,0 +1,27 @@
+# Netlify builds the expert chat app in web/ with no extra settings.
+# The build reads the agents, skills, knowledge folders and docs from this repo.
+# Set ANTHROPIC_API_KEY (and optionally APP_PASSWORD) in Netlify's environment variables.
+[build]
+  base = "web"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Netlify Dev: run the Vite dev server behind the functions.
+[dev]
+  command = "npx vite"
+  targetPort = 5173
+  framework = "#custom"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex"
